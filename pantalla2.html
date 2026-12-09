@@ -1,1 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONECTAEmpleo | Profesionales con Experiencia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
+  <!-- 1. Barra superior compartida entre las 3 vistas -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CONECTAEmpleo Inicio">
+        CONECTA<span>Empleo</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        Menú
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="pantalla2.html" aria-current="page">Profesionales</a></li>
+          <li><a href="pantalla3.html">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- 2. Saludo -->
+    <section class="greeting-section" aria-labelledby="saludo-prof-heading">
+      <p class="segment-pill">Segmento 2: Profesionales con Experiencia</p>
+      <h1 id="saludo-prof-heading">Andrés, estos sectores encajan con lo que ya sabes</h1>
+      <p class="greeting-sub">Ajusta tus competencias clave para recalcular tu afinidad sectorial en tiempo real, compara vacantes estratégicas y evalúa tus requisitos antes de postular.</p>
+    </section>
+
+    <!-- 3. Casillas de habilidades editables -->
+    <section class="panel skills-panel" aria-labelledby="habilidades-heading">
+      <div class="panel-header">
+        <h2 id="habilidades-heading">Tus habilidades editables</h2>
+        <span class="prefill-note">Marca, desmarca o agrega competencias para actualizar el cálculo</span>
+      </div>
+
+      <fieldset class="interests-fieldset">
+        <legend>Competencias activas en tu perfil profesional</legend>
+        <div id="skills-checkbox-group" class="checkbox-group">
+          <label class="checkbox-item" for="skill-cloud">
+            <input type="checkbox" id="skill-cloud" name="skill" value="cloud" checked>
+            <span>Arquitectura Cloud</span>
+          </label>
+          <label class="checkbox-item" for="skill-liderazgo">
+            <input type="checkbox" id="skill-liderazgo" name="skill" value="liderazgo" checked>
+            <span>Liderazgo de Equipos</span>
+          </label>
+          <label class="checkbox-item" for="skill-datos">
+            <input type="checkbox" id="skill-datos" name="skill" value="datos" checked>
+            <span>Analítica Avanzada y BI</span>
+          </label>
+          <label class="checkbox-item" for="skill-producto">
+            <input type="checkbox" id="skill-producto" name="skill" value="producto" checked>
+            <span>Estrategia de Producto</span>
+          </label>
+          <label class="checkbox-item" for="skill-finanzas">
+            <input type="checkbox" id="skill-finanzas" name="skill" value="finanzas">
+            <span>Gestión Presupuestaria</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <form id="add-skill-form" class="add-skill-row" novalidate>
+        <div class="form-group">
+          <label for="new-skill-input">Agregar nueva habilidad editable</label>
+          <input
+            type="text"
+            id="new-skill-input"
+            name="nueva_habilidad"
+            placeholder="Ej. Ciberseguridad, Negociación B2B, DevSecOps"
+          >
+        </div>
+        <button type="submit" class="btn-secondary">Añadir habilidad</button>
+      </form>
+    </section>
+
+    <!-- 4. 3 tarjetas de sectores con afinidad en tiempo real -->
+    <section class="sectors-section" aria-labelledby="sectores-heading">
+      <div class="section-header-row">
+        <h2 id="sectores-heading">Sectores recomendados según tus habilidades</h2>
+      </div>
+
+      <div class="sectors-grid">
+        <!-- Sector 1 -->
+        <article
+          class="suggestion-card sector-card"
+          data-sector="fintech"
+          data-skills="cloud,liderazgo,finanzas,producto"
+        >
+          <div class="card-meta">
+            <span class="ai-badge">Sugerido por IA</span>
+            <span class="category-tag">Banca y Fintech</span>
+          </div>
+
+          <h3>Servicios Financieros Digitales</h3>
+          <p class="card-org">Alta demanda de perfiles híbridos técnico-estratégicos.</p>
+
+          <div class="progress-wrapper">
+            <div class="progress-labels">
+              <label for="prog-sector-1">Afinidad recalculada</label>
+              <span class="sector-percent" aria-live="polite">75%</span>
+            </div>
+            <progress id="prog-sector-1" class="sector-progress" max="100" value="75">75%</progress>
+          </div>
+
+          <div class="why-box">
+            <button
+              type="button"
+              class="btn-toggle-why"
+              aria-expanded="false"
+              aria-controls="why-sector-1"
+            >
+              ¿Por qué este sector?
+            </button>
+            <div id="why-sector-1" class="why-panel" hidden>
+              <p>Este sector valora especialmente <strong>Arquitectura Cloud</strong>, <strong>Liderazgo de Equipos</strong>, <strong>Estrategia de Producto</strong> y <strong>Gestión Presupuestaria</strong> para escalar plataformas transaccionales.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sector 2 -->
+        <article
+          class="suggestion-card sector-card"
+          data-sector="saas"
+          data-skills="cloud,liderazgo,producto,datos"
+        >
+          <div class="card-meta">
+            <span class="ai-badge">Sugerido por IA</span>
+            <span class="category-tag">Software B2B</span>
+          </div>
+
+          <h3>Plataformas SaaS y Nube Empresarial</h3>
+          <p class="card-org">Crecimiento sostenido en roles de arquitectura y dirección de producto.</p>
+
+          <div class="progress-wrapper">
+            <div class="progress-labels">
+              <label for="prog-sector-2">Afinidad recalculada</label>
+              <span class="sector-percent" aria-live="polite">100%</span>
+            </div>
+            <progress id="prog-sector-2" class="sector-progress" max="100" value="100">100%</progress>
+          </div>
+
+          <div class="why-box">
+            <button
+              type="button"
+              class="btn-toggle-why"
+              aria-expanded="false"
+              aria-controls="why-sector-2"
+            >
+              ¿Por qué este sector?
+            </button>
+            <div id="why-sector-2" class="why-panel" hidden>
+              <p>Tus habilidades activas en <strong>Arquitectura Cloud</strong>, <strong>Analítica Avanzada y BI</strong>, <strong>Liderazgo de Equipos</strong> y <strong>Estrategia de Producto</strong> cubren el núcleo requerido por empresas SaaS.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sector 3 -->
+        <article
+          class="suggestion-card sector-card"
+          data-sector="retail"
+          data-skills="datos,producto,finanzas"
+        >
+          <div class="card-meta">
+            <span class="ai-badge">Sugerido por IA</span>
+            <span class="category-tag">Comercio y Logística</span>
+          </div>
+
+          <h3>Retail Omnicanal y Cadena de Suministro</h3>
+          <p class="card-org">Transformación impulsada por decisiones basadas en datos y rentabilidad.</p>
+
+          <div class="progress-wrapper">
+            <div class="progress-labels">
+              <label for="prog-sector-3">Afinidad recalculada</label>
+              <span class="sector-percent" aria-live="polite">67%</span>
+            </div>
+            <progress id="prog-sector-3" class="sector-progress" max="100" value="67">67%</progress>
+          </div>
+
+          <div class="why-box">
+            <button
+              type="button"
+              class="btn-toggle-why"
+              aria-expanded="false"
+              aria-controls="why-sector-3"
+            >
+              ¿Por qué este sector?
+            </button>
+            <div id="why-sector-3" class="why-panel" hidden>
+              <p>Combina <strong>Analítica Avanzada y BI</strong>, <strong>Estrategia de Producto</strong> y <strong>Gestión Presupuestaria</strong> para optimizar inventarios y conversión digital.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Tabla comparativa con filtros y selección de oferta -->
+    <section class="panel comparison-section" aria-labelledby="comparativa-heading">
+      <div class="panel-header">
+        <h2 id="comparativa-heading">Tabla comparativa de vacantes senior</h2>
+        <span id="table-count-status" class="prefill-note" aria-live="polite">Mostrando 3 ofertas</span>
+      </div>
+
+      <div class="filters-bar">
+        <div class="form-group">
+          <label for="filter-modalidad">Modalidad</label>
+          <select id="filter-modalidad" name="modalidad">
+            <option value="todas">Todas las modalidades</option>
+            <option value="remoto">Remoto</option>
+            <option value="hibrido">Híbrido</option>
+            <option value="presencial">Presencial</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filter-sueldo">Sueldo mínimo (S/)</label>
+          <input
+            type="number"
+            id="filter-sueldo"
+            name="sueldo_minimo"
+            min="0"
+            step="500"
+            value="0"
+            placeholder="Ej. 9000"
+          >
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="jobs-table">
+          <thead>
+            <tr>
+              <th scope="col">Seleccionar</th>
+              <th scope="col">Posición y Empresa</th>
+              <th scope="col">Modalidad</th>
+              <th scope="col">Sueldo mensual</th>
+              <th scope="col">Experiencia</th>
+            </tr>
+          </thead>
+          <tbody id="offers-table-body">
+            <tr
+              class="offer-row is-selected"
+              data-offer-id="offer-1"
+              data-offer-title="Arquitecto/a Principal de Soluciones Cloud — AndesTech Global"
+              data-modalidad="remoto"
+              data-salary="13500"
+              data-req-skills="cloud,liderazgo,finanzas"
+              data-req-labels="Arquitectura Cloud,Liderazgo de Equipos,Gestión Presupuestaria"
+            >
+              <td>
+                <input
+                  type="radio"
+                  name="selected_offer"
+                  id="radio-offer-1"
+                  value="offer-1"
+                  checked
+                >
+                <label for="radio-offer-1" class="sr-only">Seleccionar Arquitecto/a Principal de Soluciones Cloud</label>
+              </td>
+              <td>
+                <strong>Arquitecto/a Principal de Soluciones Cloud</strong><br>
+                <span class="table-sub">AndesTech Global</span>
+              </td>
+              <td>Remoto</td>
+              <td><strong>S/ 13,500</strong></td>
+              <td>+6 años</td>
+            </tr>
+
+            <tr
+              class="offer-row"
+              data-offer-id="offer-2"
+              data-offer-title="Head of Product & Data — KipuPay Fintech"
+              data-modalidad="hibrido"
+              data-salary="11500"
+              data-req-skills="producto,datos,liderazgo"
+              data-req-labels="Estrategia de Producto,Analítica Avanzada y BI,Liderazgo de Equipos"
+            >
+              <td>
+                <input
+                  type="radio"
+                  name="selected_offer"
+                  id="radio-offer-2"
+                  value="offer-2"
+                >
+                <label for="radio-offer-2" class="sr-only">Seleccionar Head of Product & Data</label>
+              </td>
+              <td>
+                <strong>Head of Product & Data</strong><br>
+                <span class="table-sub">KipuPay Fintech</span>
+              </td>
+              <td>Híbrido</td>
+              <td><strong>S/ 11,500</strong></td>
+              <td>+5 años</td>
+            </tr>
+
+            <tr
+              class="offer-row"
+              data-offer-id="offer-3"
+              data-offer-title="Gerente de Analítica Comercial — Retail Pacífico"
+              data-modalidad="presencial"
+              data-salary="9200"
+              data-req-skills="datos,finanzas"
+              data-req-labels="Analítica Avanzada y BI,Gestión Presupuestaria"
+            >
+              <td>
+                <input
+                  type="radio"
+                  name="selected_offer"
+                  id="radio-offer-3"
+                  value="offer-3"
+                >
+                <label for="radio-offer-3" class="sr-only">Seleccionar Gerente de Analítica Comercial</label>
+              </td>
+              <td>
+                <strong>Gerente de Analítica Comercial</strong><br>
+                <span class="table-sub">Retail Pacífico</span>
+              </td>
+              <td>Presencial</td>
+              <td><strong>S/ 9,200</strong></td>
+              <td>+4 años</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Lista de requisitos de la oferta elegida + botón Postular con alerta -->
+    <section class="panel requirements-section" aria-labelledby="requisitos-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="requisitos-heading">Requisitos de la oferta elegida</h2>
+          <p id="selected-offer-name" class="selected-offer-subtitle">
+            Arquitecto/a Principal de Soluciones Cloud — AndesTech Global
+          </p>
+        </div>
+        <span id="requirements-summary" class="req-counter" aria-live="polite">
+          Cumples 2 de 3 requisitos
+        </span>
+      </div>
+
+      <ul id="requirements-checklist" class="req-list">
+        <!-- Se actualiza dinámicamente según la oferta elegida y las habilidades marcadas -->
+      </ul>
+
+      <!-- Alerta cuando falta al menos un requisito -->
+      <div id="missing-req-alert" class="alert-box" role="alert" hidden>
+        <p id="missing-req-text">
+          Te falta cumplir 1 requisito de esta vacante. Puedes revisar tus habilidades arriba o continuar bajo tu criterio.
+        </p>
+        <div class="alert-actions">
+          <button type="button" id="btn-apply-anyway" class="btn-secondary">
+            Postular de todos modos
+          </button>
+        </div>
+      </div>
+
+      <div class="form-submit-row">
+        <button type="button" id="btn-apply-offer" class="btn-primary">
+          Postular
+        </button>
+
+        <div id="apply-confirmation" class="status-pill" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CONECTAEmpleo — Plataforma de oportunidades para profesionales con experiencia.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
