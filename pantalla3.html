@@ -1,1 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONECTAEmpleo | Profesionales con Dificultades Visuales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
+  <!-- 1. Barra superior compartida entre las 3 vistas -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CONECTAEmpleo Inicio">
+        CONECTA<span>Empleo</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        Menú
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="pantalla2.html">Profesionales</a></li>
+          <li><a href="pantalla3.html" aria-current="page">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- 2. Barra de ajustes funcionales -->
+    <section class="a11y-controls-bar" aria-label="Ajustes funcionales de accesibilidad visual">
+      <div class="a11y-controls-group">
+        <button type="button" id="btn-font-decrease" class="btn-secondary" aria-label="Reducir tamaño de letra">
+          A-
+        </button>
+        <button type="button" id="btn-font-increase" class="btn-secondary" aria-label="Aumentar tamaño de letra">
+          A+
+        </button>
+        <button type="button" id="btn-high-contrast" class="btn-secondary" aria-pressed="false">
+          Alto contraste
+        </button>
+        <button type="button" id="btn-read-aloud" class="btn-secondary" aria-pressed="false">
+          Leer en voz alta
+        </button>
+      </div>
+      <p id="a11y-feedback" class="a11y-status-text" role="status" aria-live="polite">
+        Tamaño de texto: 100%
+      </p>
+    </section>
+
+    <!-- 3. Saludo grande -->
+    <section class="greeting-section" aria-labelledby="saludo-acc-heading">
+      <p class="segment-pill">Segmento 3: Profesionales con Dificultades Visuales</p>
+      <h1 id="saludo-acc-heading" class="greeting-xl">Rosa, busca empleo a tu ritmo</h1>
+      <p class="greeting-sub">Navegación optimizada para lectores de pantalla, teclado y baja visión, con apoyo de dictado por voz y explicaciones claras.</p>
+    </section>
+
+    <!-- 4. 3 botones grandes de navegación -->
+    <nav class="big-nav-grid" aria-label="Accesos directos de navegación">
+      <a href="#seccion-busqueda-voz" class="big-nav-btn">
+        1. Buscar vacantes accesibles
+      </a>
+      <a href="#seccion-pasos-postulacion" class="big-nav-btn">
+        2. Estado de mi postulación
+      </a>
+      <a href="#seccion-privacidad-datos" class="big-nav-btn">
+        3. Privacidad de mis datos
+      </a>
+    </nav>
+
+    <!-- 5. Búsqueda por texto o botón Dictar con voz simulado -->
+    <section id="seccion-busqueda-voz" class="panel" aria-labelledby="busqueda-acc-heading">
+      <div class="panel-header">
+        <h2 id="busqueda-acc-heading">Búsqueda por texto o dictado de voz</h2>
+      </div>
+
+      <form id="accessible-search-form" class="voice-search-form" novalidate>
+        <div class="form-group">
+          <label for="acc-search-input">Escribe o dicta el puesto que buscas</label>
+          <input
+            type="text"
+            id="acc-search-input"
+            name="consulta"
+            placeholder="Ej. Auditoría web, Soporte remoto, Gestión documental"
+          >
+        </div>
+
+        <div class="voice-actions-row">
+          <button type="button" id="btn-voice-dictate" class="btn-secondary" aria-pressed="false">
+            Dictar con voz
+          </button>
+          <button type="submit" class="btn-primary">
+            Buscar empleos
+          </button>
+        </div>
+      </form>
+
+      <!-- Confirmación previa antes de buscar -->
+      <div id="voice-transcript-box" class="alert-box" role="status" aria-live="polite" hidden>
+        <p id="voice-transcript-text">Entendimos: "". Puedes corregirlo.</p>
+      </div>
+    </section>
+
+    <!-- 6. Resultado con explicación desplegable "¿Qué significa WCAG 2.2 AA?" -->
+    <section class="panel" aria-labelledby="resultado-acc-heading">
+      <div class="panel-header">
+        <h2 id="resultado-acc-heading">Resultado destacado compatible</h2>
+        <span id="acc-search-status" class="prefill-note" aria-live="polite">
+          Vacante verificada con lector de pantalla
+        </span>
+      </div>
+
+      <article id="acc-featured-result" class="suggestion-card">
+        <div class="card-meta">
+          <span class="ai-badge">100% Compatible con NVDA y JAWS</span>
+          <span class="category-tag">Teletrabajo completo</span>
+        </div>
+
+        <h3 id="acc-job-title">Especialista en Auditoría de Accesibilidad Digital (WCAG 2.2 AA)</h3>
+        <p class="card-org">Red Inclusiva Tecnología • Remoto • S/ 4,500 mensuales</p>
+        <p id="acc-job-desc">
+          Evaluación funcional de interfaces web y aplicaciones móviles mediante lectores de pantalla y navegación exclusiva por teclado, elaborando informes de remediación.
+        </p>
+
+        <div class="why-box">
+          <button
+            type="button"
+            class="btn-toggle-why"
+            aria-expanded="false"
+            aria-controls="term-explanation-panel"
+          >
+            ¿Qué significa WCAG 2.2 AA?
+          </button>
+          <div id="term-explanation-panel" class="why-panel" hidden>
+            <p>
+              <strong>WCAG 2.2 AA (Pautas de Accesibilidad para el Contenido Web):</strong> Es el estándar internacional que garantiza que los sitios web tengan contraste legible, etiquetas claras y funcionen correctamente con lectores de pantalla y teclado.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7. Barra de pasos de postulación con el paso actual marcado -->
+    <section id="seccion-pasos-postulacion" class="panel" aria-labelledby="pasos-heading">
+      <div class="panel-header">
+        <h2 id="pasos-heading">Seguimiento de tu postulación</h2>
+        <span class="prefill-note">Paso actual: 2. Revisión</span>
+      </div>
+
+      <ol class="steps-bar" aria-label="Progreso de postulación">
+        <li class="step-item is-completed">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div class="step-info">
+            <strong>1. Recibida</strong>
+            <span>Completado</span>
+          </div>
+        </li>
+
+        <li class="step-item is-current" aria-current="step">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div class="step-info">
+            <strong>2. Revisión</strong>
+            <span>Paso actual: Evaluación accesible en curso</span>
+          </div>
+        </li>
+
+        <li class="step-item">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div class="step-info">
+            <strong>3. Entrevista</strong>
+            <span>Pendiente</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 8. Casilla de privacidad de datos con explicación "¿Quién puede ver?" -->
+    <section id="seccion-privacidad-datos" class="panel" aria-labelledby="privacidad-heading">
+      <div class="panel-header">
+        <h2 id="privacidad-heading">Privacidad de tus datos y ajustes razonables</h2>
+      </div>
+
+      <div class="privacy-box">
+        <label class="checkbox-item" for="privacy-consent-check">
+          <input type="checkbox" id="privacy-consent-check" name="privacidad_ajustes" checked>
+          <span>Autorizo compartir mis preferencias de accesibilidad con empresas verificadas para preparar mi entrevista.</span>
+        </label>
+
+        <p id="privacy-live-state" class="privacy-state-note" aria-live="polite">
+          Estado actual: Preferencias compartidas únicamente con empresas verificadas.
+        </p>
+
+        <div class="why-box">
+          <button
+            type="button"
+            class="btn-toggle-why"
+            aria-expanded="false"
+            aria-controls="who-can-see-panel"
+          >
+            ¿Quién puede ver?
+          </button>
+          <div id="who-can-see-panel" class="why-panel" hidden>
+            <p>
+              Solo el <strong>equipo de selección certificado</strong> de las ofertas a las que postules directamente puede ver tus necesidades de apoyo visual. Nunca se publica en buscadores abiertos ni se comparte con terceros sin tu permiso.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CONECTAEmpleo — Plataforma accesible para profesionales con dificultades visuales.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
