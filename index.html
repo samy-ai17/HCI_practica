@@ -1,1 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONECTAEmpleo | Ruta para Estudiante Egresado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
+  <!-- 1. Barra superior compartida entre las 3 vistas -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="CONECTAEmpleo Inicio">
+        CONECTA<span>Empleo</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        Menú
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="pantalla2.html">Profesionales</a></li>
+          <li><a href="pantalla3.html">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- 2. Saludo superior -->
+    <section class="greeting-section" aria-labelledby="saludo-heading">
+      <p class="segment-pill">Segmento 1: Estudiante Egresado</p>
+      <h1 id="saludo-heading">Hola, Camila. Esta es tu ruta de la semana</h1>
+      <p class="greeting-sub">Tu perfil académico está listo para dar el salto al mercado laboral. Revisa tus recomendaciones personalizadas y plazos próximos.</p>
+    </section>
+
+    <!-- Layout principal de 2 columnas (Izquierda: Bloque 1 | Derecha: Bloque 2) -->
+    <div class="dashboard-grid">
+      <!-- 3. Columna Izquierda: Bloque 1 -->
+      <section id="bloque-ruta" class="panel panel-left" aria-labelledby="titulo-bloque-1">
+        <div class="panel-header">
+          <h2 id="titulo-bloque-1">Tu ruta de competencias</h2>
+          <div class="header-badges">
+            <span class="category-tag">Guardados: <strong id="saved-counter" aria-live="polite">0</strong></span>
+            <span class="ai-badge" aria-label="Recomendación generada por inteligencia artificial">Sugerido por IA</span>
+          </div>
+        </div>
+
+        <!-- Casillas de intereses -->
+        <fieldset class="interests-fieldset">
+          <legend>Filtra por tus intereses profesionales</legend>
+          <div class="checkbox-group">
+            <label class="checkbox-item" for="int-tech">
+              <input type="checkbox" id="int-tech" name="interes" value="tecnologia" checked>
+              <span>Tecnología y Desarrollo</span>
+            </label>
+            <label class="checkbox-item" for="int-datos">
+              <input type="checkbox" id="int-datos" name="interes" value="datos" checked>
+              <span>Analítica de Datos</span>
+            </label>
+            <label class="checkbox-item" for="int-gestion">
+              <input type="checkbox" id="int-gestion" name="interes" value="gestion">
+              <span>Gestión de Proyectos</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Barra de estado / Deshacer acción -->
+        <div id="undo-banner" class="undo-banner" role="region" aria-live="polite" hidden>
+          <span id="undo-text">Tarjeta descartada.</span>
+          <button type="button" id="btn-undo-global" class="btn-outline-sm">Deshacer</button>
+        </div>
+
+        <!-- 2 Tarjetas sugeridas -->
+        <div id="suggested-cards" class="cards-stack">
+          <!-- Tarjeta sugerida 1 -->
+          <article class="suggestion-card" data-category="tecnologia" data-id="card-1">
+            <div class="card-meta">
+              <span class="category-tag">Tecnología y Desarrollo</span>
+              <span class="match-score">94% afinidad con tu egreso</span>
+            </div>
+
+            <h3>Programa Trainee Full-Stack Junior</h3>
+            <p class="card-org">TechAndes Digital • Modalidad Híbrida</p>
+
+            <!-- Barra de avance -->
+            <div class="progress-wrapper">
+              <div class="progress-labels">
+                <label for="prog-card-1">Compatibilidad de requisitos</label>
+                <span aria-hidden="true">85%</span>
+              </div>
+              <progress id="prog-card-1" max="100" value="85">85%</progress>
+            </div>
+
+            <!-- Botón desplegable ¿Por qué me lo sugieren? -->
+            <div class="why-box">
+              <button
+                type="button"
+                class="btn-toggle-why"
+                aria-expanded="false"
+                aria-controls="why-panel-1"
+              >
+                ¿Por qué me lo sugieren?
+              </button>
+              <div id="why-panel-1" class="why-panel" hidden>
+                <p>Coincide con tu carrera recién culminada, tu interés en <strong>Tecnología y Desarrollo</strong> y proyectos prácticos de laboratorio registrados en tu perfil.</p>
+              </div>
+            </div>
+
+            <!-- Botones Agregar, Descartar y Deshacer -->
+            <div class="card-actions">
+              <button type="button" class="btn-primary btn-add" data-card="card-1">Agregar</button>
+              <button type="button" class="btn-secondary btn-discard" data-card="card-1">Descartar</button>
+              <button type="button" class="btn-ghost btn-undo-card" data-card="card-1" disabled>Deshacer</button>
+            </div>
+          </article>
+
+          <!-- Tarjeta sugerida 2 -->
+          <article class="suggestion-card" data-category="datos" data-id="card-2">
+            <div class="card-meta">
+              <span class="category-tag">Analítica de Datos</span>
+              <span class="match-score">89% afinidad con tu egreso</span>
+            </div>
+
+            <h3>Analista Junior de Inteligencia de Negocios</h3>
+            <p class="card-org">Finanzas del Sur • Modalidad Remota</p>
+
+            <!-- Barra de avance -->
+            <div class="progress-wrapper">
+              <div class="progress-labels">
+                <label for="prog-card-2">Compatibilidad de requisitos</label>
+                <span aria-hidden="true">72%</span>
+              </div>
+              <progress id="prog-card-2" max="100" value="72">72%</progress>
+            </div>
+
+            <!-- Botón desplegable ¿Por qué me lo sugieren? -->
+            <div class="why-box">
+              <button
+                type="button"
+                class="btn-toggle-why"
+                aria-expanded="false"
+                aria-controls="why-panel-2"
+              >
+                ¿Por qué me lo sugieren?
+              </button>
+              <div id="why-panel-2" class="why-panel" hidden>
+                <p>Esta posición valora formación reciente en estadística, hojas de cálculo avanzadas y SQL básico sin exigir experiencia previa en banca.</p>
+              </div>
+            </div>
+
+            <!-- Botones Agregar, Descartar y Deshacer -->
+            <div class="card-actions">
+              <button type="button" class="btn-primary btn-add" data-card="card-2">Agregar</button>
+              <button type="button" class="btn-secondary btn-discard" data-card="card-2">Descartar</button>
+              <button type="button" class="btn-ghost btn-undo-card" data-card="card-2" disabled>Deshacer</button>
+            </div>
+          </article>
+        </div>
+
+        <p id="empty-filter-msg" class="empty-msg" hidden>
+          Activa al menos una casilla de interés para visualizar sugerencias de tu ruta.
+        </p>
+      </section>
+
+      <!-- 4. Columna Derecha: Bloque 2 -->
+      <aside class="panel panel-right" aria-labelledby="titulo-bloque-2">
+        <div class="panel-header">
+          <h2 id="titulo-bloque-2">Oportunidades guardadas</h2>
+        </div>
+
+        <div class="deadlines-stack">
+          <!-- Tarjeta plazo 1 -->
+          <article class="deadline-card">
+            <div class="deadline-top">
+              <span class="deadline-badge">Convocatoria abierta</span>
+              <time datetime="2026-12-14T23:59">Fecha límite: 14 dic 2026</time>
+            </div>
+            <h3>Feria Laboral Nacional de Egresados</h3>
+            <p>Cierre de inscripción y carga de CV en formato PDF para entrevistas rápidas.</p>
+
+            <div class="countdown-box" aria-live="off">
+              <span class="countdown-label">Tiempo restante:</span>
+              <strong class="countdown-timer" data-deadline="2026-12-14T23:59:59">Calculando...</strong>
+            </div>
+
+            <button type="button" class="btn-secondary btn-remind" aria-pressed="false">
+              Recordarme
+            </button>
+          </article>
+
+          <!-- Tarjeta plazo 2 -->
+          <article class="deadline-card">
+            <div class="deadline-top">
+              <span class="deadline-badge">Beca de empleabilidad</span>
+              <time datetime="2026-12-19T18:00">Fecha límite: 19 dic 2026</time>
+            </div>
+            <h3>Taller Intensivo de Entrevista Técnica</h3>
+            <p>Sesión práctica en vivo con reclutadores del sector tecnológico y financiero.</p>
+
+            <div class="countdown-box" aria-live="off">
+              <span class="countdown-label">Tiempo restante:</span>
+              <strong class="countdown-timer" data-deadline="2026-12-19T18:00:00">Calculando...</strong>
+            </div>
+
+            <button type="button" class="btn-secondary btn-remind" aria-pressed="false">
+              Recordarme
+            </button>
+          </article>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 5. Abajo: Formulario de acción con campos precargados -->
+    <section id="formulario-accion" class="action-form-section" aria-labelledby="titulo-form-accion">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="titulo-form-accion">Postula con tu perfil</h2>
+          <span class="prefill-note">Datos sincronizados de tu expediente de egreso</span>
+        </div>
+
+        <form id="graduate-action-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="egresado-nombre">Nombre completo</label>
+              <input
+                type="text"
+                id="egresado-nombre"
+                name="nombre"
+                value="Camila Mendoza Rojas"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="egresado-correo">Correo institucional o personal</label>
+              <input
+                type="email"
+                id="egresado-correo"
+                name="correo"
+                value="camila.mendoza@egresados.edu.pe"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="egresado-carrera">Carrera profesional egresada</label>
+              <input
+                type="text"
+                id="egresado-carrera"
+                name="carrera"
+                value="Ingeniería de Sistemas e Informática"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="egresado-disponibilidad">Disponibilidad de incorporación</label>
+              <select id="egresado-disponibilidad" name="disponibilidad">
+                <option value="inmediata" selected>Inmediata (Jornada completa)</option>
+                <option value="15-dias">En 15 días</option>
+                <option value="parcial">Media jornada / Prácticas</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="egresado-mensaje">Presentación breve para el equipo de selección</label>
+              <textarea id="egresado-mensaje" name="mensaje" rows="3">Estudiante recién egresada con formación en desarrollo web, bases de datos y metodologías ágiles. Busco mi primera oportunidad profesional para aportar soluciones prácticas.</textarea>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" id="btn-submit-form" class="btn-primary">Enviar</button>
+
+            <div id="form-status-box" class="status-pill" role="status" aria-live="polite" hidden>
+              Estado: <strong>Recibida</strong> — Tu postulación fue registrada y los reenvíos están bloqueados.
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CONECTAEmpleo — Plataforma de inserción laboral para egresados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
