@@ -1,1 +1,7 @@
-
+/* Agrega esta regla junto a .panel-header en styles.css */
+.header-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
